@@ -17,7 +17,7 @@ This code assumes that you have a properly configured Satellite environment. The
 
 ## Steps in the workflow
 
-- **ACM1PublishContent** - Publish the content views and composite content views
+- **[ACM1PublishContent](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM1PublishContent)** - Publish the content views and composite content views
 - **ACM2PromoteToDev** - Promote the content views to the Dev satellite life cycle environment
 - **ACM3CreateTestEnv** - Create the test hosts
 - **ACM4CreateSnaps** - Create a snapshot of the test hosts
