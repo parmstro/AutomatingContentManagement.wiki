@@ -18,15 +18,15 @@ This code assumes that you have a properly configured Satellite environment. The
 ## Steps in the workflow
 
 - **[ACM1PublishContent](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM1PublishContent)** - Publish the content views and composite content views
-- **ACM2PromoteToDev** - Promote the content views to the Dev satellite life cycle environment
-- **ACM3CreateTestEnv** - Create the test hosts
-- **ACM4CreateSnaps** - Create a snapshot of the test hosts
-- **ACM5.1.1BuildJBoss** - Build a JBoss standalone app server
-- **ACM5.1.2TestJBoss** - Test the JBoss standalone app server
-- **ACM5.2.1BuildLAMP** - Build a LAMP stack server with application
-- **ACM5.2.2TestLAMP** - Test the LAMP stack application
-- **ACM5.3.1BuildWordpress** - Build a Wordpress server and publish a site
-- **ACM5.3.2TestWordpress** - Test the Wordpress server and site
-- **ACM6PromoteToQA** - If all tests succeed, promote the content views and composite content views
-- **ACM7DeleteSnaps** - Clean up the snap shots
-- **ACMMonthlyContentPublish** - This is the workflow template that pulls all the steps together
+- **[ACM2PromoteToDev](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM2PromoteContent)** - Promote the content views to the Dev satellite life cycle environment
+- **[ACM3CreateTestEnv](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM3CreateTestEnv)** - Create the test hosts
+- **[ACM4CreateSnaps](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM4CreateSnaps)** - Create a snapshot of the test hosts
+- **[ACM5.1.1BuildJBoss](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM5.1.1BuildJBoss)** - Build a JBoss standalone app server
+- **[ACM5.1.2TestJBoss](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM5.1.2TestJBoss)** - Test the JBoss standalone app server
+- **[ACM5.2.1BuildLAMP](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM5.2.1BuildLAMP)** - Build a LAMP stack server with application
+- **[ACM5.2.2TestLAMP](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM5.2.2TestLAMP)** - Test the LAMP stack application
+- **[ACM5.3.1BuildWordpress](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM5.3.1BuildWordpress)** - Build a Wordpress server and publish a site
+- **[ACM5.3.2TestWordpress](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM5.3.2TestWordpress)** - Test the Wordpress server and site
+- **[ACM6PromoteToQA](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM6PromoteToQA)** - If all tests succeed, promote the content views and composite content views
+- **[ACM7DeleteSnaps](https://github.com/parmstro/AutomatingContentManagement/wiki/ACM7DeleteSnaps)** - Clean up the snap shots
+- **[ACMMonthlyContentPublish](https://github.com/parmstro/AutomatingContentManagement/wiki/ACMMonthlyContentPublish)** - This is the workflow template that pulls all the steps together
