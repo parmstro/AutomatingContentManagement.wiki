@@ -35,7 +35,23 @@ The content_views element has a list of content views. The attributes are:
   - product: the Red Hat or custom product to which the repository belongs 
 - filters: the list of filters that are applied to the repositories. 
            There are different filters in Satellite and not all have the same attributes...
-
+  - name: Name of the filter
+  - type: One of rpm, module, erratum
+  - inclusion: true for an include filter, false for an exclude filter. All include filters are processed first
+  - description: a description of the filter
+  - original_packages: when true include all packages/streams with no errata, otherwise only those packages listed
+  - repositories: the list of repositories to apply the filter to or an empty set for all repos
+  - rules: the list of rules attached to the filter - the list of packages or date ranges, etc that make the rule.
+    - name: name of the filter, or for package filters the name of the package (wildcard *)
+    - end_date: the end date for a date range filter for errata
+    - date_type: controls how the date values are checked. 
+      - updated (default), the date the erratum was last updated or; 
+      - issued, the date the erratum was last issued
+    - types: the list of errata type to apply the rule to: enhancement, bugfix, security
+    - basearch: base architecture to which the filter applies
+- date_filter_name: identifies the date filter that we will be updating when publishing.
+- environments: a list of environments that the cv is eventually to be promoted to.
+    
 ### Example content_views.yml
 ```
 ---
