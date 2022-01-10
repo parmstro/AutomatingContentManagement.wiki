@@ -20,8 +20,88 @@ The content_views.yml is more complicated as it contains the yaml model of satel
 - filter_enddate - override this in the controller to use dates in the past (or future)
 - date_filter_name - you can name your date filters whatever you want as long as we let the code know here what it is.
 
-
 If you are making multiple runs of the workflow as you set things up, there is a variable in content_views.yml called force_publish. Setting this to false will cause the code to jump over the publish step, assuming the content views are current. This is a shameless hack for testing the workflow. It doesn't ensure that we have a clean set of content views. Use at your own risk.
 
 The content view definitions contain all the necessary attributes to create them using code. There is code lurking about that will read this and recreate the content views, however, the versions that use redhat.satellite collection don't entirely work yet as there is a bug that prevents creating more than one content filter rule. There is old hammer based stuff that is kludgy, but works. Peek at the cvcreator role if you are looking to find out more.
 
+### Example content_views.yml
+```
+---
+description: "Published by ansible-tower on {{ ansible_date_time.date }}"
+filter_enddate: "{{ ansible_date_time.date }}"
+num_cvs_to_keep: 3
+force_publish: true
+content_views:
+  - name: "RHEL7_SOE"
+    desc: "Red Hat Enterprise Linux 7 Standard Operating Environment Content"
+    org: "{{ sat_organization }}"
+    repositories:
+    - name: "Red Hat Enterprise Linux 7 Server Kickstart x86_64 7.9"
+      product: "Red Hat Enterprise Linux Server"
+    - name: "Red Hat Ansible Engine 2.9 RPMs for Red Hat Enterprise Linux 7 Server x86_64"
+      product: "Red Hat Ansible Engine"
+    - name: "Red Hat Satellite Tools 6.10 for RHEL 7 Server RPMs x86_64"
+      product: "Red Hat Enterprise Linux Server"
+    - name: "Red Hat Enterprise Linux 7 Server - Extras RPMs x86_64"
+      product: "Red Hat Enterprise Linux Server"
+    - name: "Red Hat Enterprise Linux 7 Server - Optional RPMs x86_64 7Server"
+      product: "Red Hat Enterprise Linux Server"
+    - name: "Red Hat Enterprise Linux 7 Server - RH Common RPMs x86_64 7Server"
+      product: "Red Hat Enterprise Linux Server"
+    - name: "Red Hat Enterprise Linux 7 Server RPMs x86_64 7Server"
+      product: "Red Hat Enterprise Linux Server"
+    - name: "Red Hat Enterprise Linux 7 Server - Supplementary RPMs x86_64 7Server"
+      product: "Red Hat Enterprise Linux Server"
+    filters:
+    - name: "AllPackagesNoErrata"
+      type: "rpm"
+      inclusion: "true"
+      description: "Include all packages with no errata for all repositories"
+      original_packages: true
+      repositories: "[]"
+    # No Streams in RHEL7
+    - name: "ErrataByDate"
+      type: "erratum"
+      inclusion: "true"
+      description: "Include all errata updated as of {{ filter_enddate }}"
+      repositories: "[]"
+      rules:
+      - name: "errata-by-date-{{ filter_enddate }}"
+        end_date: "{{ filter_enddate }}"
+        date_type: "updated"
+        types:
+        - "enhancement"
+        - "bugfix"
+        - "security"
+    - name: "NoFireFox"
+      type: "rpm"
+      inclusion: "false"
+      description: "Do not provide Firefox to servers"
+      original_packages: true
+      repositories: "[]"
+      rules:
+      - name: "firefox*"
+        basearch: "x86_64"
+    date_filter_name: "ErrataByDate"
+    environments:
+    - "SOE_Development"
+    - "SOE_Qualification"
+    - "SOE_Production"
+    - "App_Development"
+    - "App_Qualification"
+    - "App_Production"
+
+
+composite_content_views:
+  - name: "RHEL79to84Upgrade"
+    desc: "RHEL 7.9 to 8.4 Upgrade Content"
+    org: "{{ sat_organization }}"
+    components:
+    - "UpgradeFromRHEL79"
+    - "UpgradeToRHEL84"
+    environments:
+    - "SOE_Development"
+    - "SOE_Qualification"
+    - "SOE_Production"
+    - "App_Development"
+```
