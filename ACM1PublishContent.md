@@ -24,6 +24,18 @@ If you are making multiple runs of the workflow as you set things up, there is a
 
 The content view definitions contain all the necessary attributes to create them using code. There is code lurking about that will read this and recreate the content views, however, the versions that use redhat.satellite collection don't entirely work yet as there is a bug that prevents creating more than one content filter rule. There is old hammer based stuff that is kludgy, but works. Peek at the cvcreator role if you are looking to find out more.
 
+In the example content_views.yml file below is the structure that defines a content view and a composite content view. These definitions do not account for every attribute of a content view or all permutations, but gives a good functional definition of the most commonly used attributes in an SOE.
+
+The content_views element has a list of content views. The attributes are:
+- name: the name of the content view in Satellite
+- desc: the description of the content view
+- org: the Satellite Organization to which the content view belongs
+- repositories: the list of repositories that make up the content view. All the products and repositories must exist in Satellite.
+  - name: the name of the repository
+  - product: the Red Hat or custom product to which the repository belongs 
+- filters: the list of filters that are applied to the repositories. 
+           There are different filters in Satellite and not all have the same attributes...
+
 ### Example content_views.yml
 ```
 ---
