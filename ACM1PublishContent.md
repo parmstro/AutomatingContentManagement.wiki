@@ -26,7 +26,7 @@ The content view definitions contain all the necessary attributes to create them
 
 In the example content_views.yml file below is the structure that defines a content view and a composite content view. These definitions do not account for every attribute of a content view or all permutations, but gives a good functional definition of the most commonly used attributes in an SOE.
 
-The content_views element has a list of content views. The attributes are:
+The content_views element has a list of content views. The attributes correspond to the variables that are needed to create the content view using the are:
 - name: the name of the content view in Satellite
 - desc: the description of the content view
 - org: the Satellite Organization to which the content view belongs
