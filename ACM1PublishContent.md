@@ -22,7 +22,27 @@ The content_views.yml is more complicated as it contains the yaml model of satel
 
 If you are making multiple runs of the workflow as you set things up, there is a variable in content_views.yml called force_publish. Setting this to false will cause the code to jump over the publish step, assuming the content views are current. This is a shameless hack for testing the workflow. It doesn't ensure that we have a clean set of content views. Use at your own risk.
 
-The content view definitions contain all the necessary attributes to create them using code. There is code lurking about that will read this and recreate the content views, however, the versions that use redhat.satellite collection don't entirely work yet as there is a bug that prevents creating more than one content filter rule. There is old hammer based stuff that is kludgy, but works. Peek at the cvcreator role if you are looking to find out more.
+The information for publishing the content views and composite content views is provided in the extra vars section of our job template. This overrides some of the information that is provided in content_views.yml. The *_SOE content views actually get promoted and used outside of the Satellite Library, the other two content views are used as part of composite content views and do not get promoted beyond the Library. Overriding the variables in the job template allows me to minimize the code changes and variable files that I would have to manage for multiple projects. The sample is provided here:
+
+### Sample job template extra vars
+```
+---
+content_views:
+- name: "RHEL7_SOE"
+  date_filter_name: "ErrataByDate"
+- name: "RHEL8_SOE"
+  date_filter_name: "ErrataByDate"
+- name: "JBossEAP73"
+  date_filter_name: "ErrataByDate"
+- name: "EPEL8"
+  date_filter_name: "ErrataByDate"
+
+composite_content_views:
+- name: "JBoss_SOE"
+- name: "RHEL8wEPEL"
+```
+
+There are complete content view definitions containing all the necessary attributes to create the content views and composite content views using code located in the content_views.yml file. There is code lurking about that will read this and recreate the content views, however, the versions that use redhat.satellite collection don't entirely work yet as there is a bug that prevents creating more than one content filter rule. There is also old hammer based stuff that is kludgy, but works. Peek at the cvcreator role if you are looking to find out more.
 
 In the example content_views.yml file below is the structure that defines a content view and a composite content view. These definitions do not account for every attribute of a content view or all permutations, but gives a good functional definition of the most commonly used attributes in an SOE.
 
