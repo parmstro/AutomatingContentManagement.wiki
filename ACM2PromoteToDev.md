@@ -1,13 +1,19 @@
 # ACM2PromoteToDev
 
-This job template is the second job in the workflow. It is used to promote the content views and composite content views published in the first step to the Satellite life cycle environment that you first use to test the OS code. In our case it is called SOE_Development. We override the appropriate variables in the extra vars section of our job template in ansible automation platform controller. If your execution environment for your jobs does not contain a certificate for the https connection to your satellite, you can set sat_validate_certs = false, as below. 
+This job template is the second job in the workflow. It is used to promote the content views and composite content views published in the first step to the Satellite life cycle environment that you first use to test the OS code. 
+
+The cvpromotor role performs the following tasks:
+- promote the configured content views from the source life cycle environment to the target life cycle environment
+- promote the configured composite content views from the source life cycle environment to the target life cycle environment
+
+In our step 2, the source is the Library and the target is called SOE_Development. We override the appropriate variables in the 'variables' section of our job template on ansible automation platform controller. This is a relatively quick running job taking just over a minute to run in my environment. 
+
+If your execution environment for your jobs does not contain a certificate for the https connection to your satellite, you can set sat_validate_certs = false, as below. 
 
 The current_lce variable sets the life cycle environment (lce) that is the source of our content views
 The target_lce variable sets the life cycle environment that we will be promoting our content views to
 The target_lce variable can be specified as a list to promote to more than one environment at a time. This is beneficial if you have complex life cycle promotion paths in Satellite with forking OS and App development paths. As an example, I may want to make my SOE available to my Dev team before it is completely tested to get their feedback included early in the process.
 content_views and composite_content_views are the lists of those entities to be promoted.
-
-This is a relatively quick running job taking just over a minute to run in my environment. 
 
 ### Example extra vars
 ```
