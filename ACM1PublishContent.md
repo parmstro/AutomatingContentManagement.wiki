@@ -26,7 +26,8 @@ The content view definitions contain all the necessary attributes to create them
 
 In the example content_views.yml file below is the structure that defines a content view and a composite content view. These definitions do not account for every attribute of a content view or all permutations, but gives a good functional definition of the most commonly used attributes in an SOE.
 
-The content_views element has a list of content views. The attributes correspond to the variables that are needed to create the content view using the are:
+The content_views element has a list of content views. The attributes correspond to the variables that are needed by the [redhat.satellite collection's](https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/docs) [content_view](https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/module/content_view), [content_view_version](https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/module/content_view_version), and [content_view_filter](https://console.redhat.com/ansible/automation-hub/repo/published/redhat/satellite/content/module/content_view_filter) modules to create or update the content view. They are described here:
+```
 - name: the name of the content view in Satellite
 - desc: the description of the content view
 - org: the Satellite Organization to which the content view belongs
@@ -51,6 +52,7 @@ The content_views element has a list of content views. The attributes correspond
     - basearch: base architecture to which the filter applies
 - date_filter_name: identifies the date filter that we will be updating when publishing.
 - environments: a list of environments that the cv is eventually to be promoted to.
+```
     
 ### Example content_views.yml
 ```
