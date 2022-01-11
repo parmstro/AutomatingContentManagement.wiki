@@ -10,7 +10,7 @@ content_views and composite_content_views are the lists of those entities to be 
 This is a relatively quick running job taking just over a minute to run in my environment. 
 
 ### Example extra vars
-
+```
 ---
 sat_validate_certs: false
 # To control the promotion, override your current life cycle environment and target life cycle environment here
@@ -26,3 +26,4 @@ content_views:
 composite_content_views:
 - name: "JBoss_SOE"
 - name: "RHEL8wEPEL"
+```
