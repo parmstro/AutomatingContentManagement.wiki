@@ -13,10 +13,13 @@ This is a relatively quick running job taking just over a minute to run in my en
 ```
 ---
 sat_validate_certs: false
-# To control the promotion, override your current life cycle environment and target life cycle environment here
-# target_lce can be a list!
+
+# To control the promotion, override your current life cycle environment 
+# and target life cycle environment here
+# remember target_lce can be a list!
 current_lce: "Library"
 target_lce: "SOE_Development"
+
 # To limit the content views and composite content views, override them here
 # e.g. 
 content_views:
