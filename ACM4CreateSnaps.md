@@ -1,1 +1,16 @@
 # ACM4CreateSnaps
+
+This step is the fourth in the Automating Content Management workflow. It uses the underlying hypervisor to create snapshots of the hosts provisioned using the CreateTestEnv step. We are creating snapshots prior to application deployment to ensure that we have a before and eventually after image of the test hosts to compare. A future goal of the workflow is to reuse the snapshots in subsequent test runs to reduce the time to test.
+
+The snapshots use the hypervisor platform to manage snapshots. It is not a goal of the project to provide snapshot code for a long list of platforms. In our case, the hypervisor is vmware and vmware code is called to create the snapshots. Using other hypervisor platform or host based snapshots is left as an exercise for the user. If you wish to extend this project by providing snapshot code for other platforms, pull requests are welcome. 
+
+The vmware folder contains all the code samples to manage guest snapshot manipulation and guest startup and shutdown tasks. For our example we call the vmw_create_snapshot.yml playbook. This play loops over the host list and calls the snapshot_action.yml task indicating that we want the snapshot to be present. snapshot_action.yml uses the community.vmware.vmware_guest_snapshot module to complete operations. 
+
+The snap description will be used to tag the snapshot with the content view version so that we can use it to determine the currency of the snapshot. This is a planned feature.
+
+Secrets are stored in vault.yml
+Reference variables are stored in vmware.yml
+
+
+
+
