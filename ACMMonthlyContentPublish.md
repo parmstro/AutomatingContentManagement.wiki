@@ -6,4 +6,5 @@ Here is a screen shot of the workflow in the AAP Workflow visualizer. Notice whe
 ![](https://github.com/parmstro/AutomatingContentManagement/blob/main/WorkflowVisualizer.png)
 
 With modifications (e.g. parameterizing the deployment test code) this workflow could be used as to create a higher level workflow that controls promotion all the way to production.
- 
+
+For a simple method to configure the entire workflow in your Ansible Controller, see the [ACMExport](https://github.com/parmstro/ACMExport) repo
