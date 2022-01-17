@@ -1,6 +1,6 @@
 # ACM5.1.1BuildJBoss
 
-This is step 1, branch 1, substep 1 of the workflow. This branch installs and tests a JBoss standalone sample application. This branch, like all branches, is based on ansible sample code modified to meet our purposes. The application and the deployment test are samples only. They are intended as a basic example of what is possible rather than a definitive method for testing a content view. You are expected to modify the process to meet your environments specific requirements. 
+This is step 5, branch 1, substep 1 of the workflow. This branch installs and tests a JBoss standalone sample application. This branch, like all branches, is based on ansible sample code modified to meet our purposes. The application and the deployment test are samples only. They are intended as a basic example of what is possible rather than a definitive method for testing a content view. You are expected to modify the process to meet your environments specific requirements. 
 
 All plays for step 5 branches are located under the testcontent folder in the repo.
 
