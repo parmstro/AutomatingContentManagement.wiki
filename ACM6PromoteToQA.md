@@ -6,7 +6,7 @@ The play for the step is the same as for step 2 - ACM2PromoteToDev - except in t
 
 ```
 ---
-# Change your life cycle environment names and 
+# Change the life cycle environment names and 
 # content view names to match your deployment
 current_lce: "SOE_Development"
 target_lce: 
