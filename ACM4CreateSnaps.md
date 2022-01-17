@@ -16,6 +16,8 @@ As with other plays in this workflow, we are creating overrides in the variables
 ```
 ---
 host_list:
+# TODO: snap_description variable referencing content view version 
+# for testing if deployment is current on multiple runs.
 - name: testjboss.parmstrong.ca
   snap_name: testjboss.original
   snap_description: "test base jboss build - delete me"
