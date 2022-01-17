@@ -42,3 +42,5 @@ The code in this repo assumes that you have configured system provisioning in Sa
 - installation media, partition tables, operating systems and architectures
 - domains and subnets
 - and compute resources
+
+In other words, if you can successfully deploy a new system from your Satellite using a hostgroup, the CreateTestEnv code in the repository should work for you with the proper variables assigned. If you have not yet configured your satellite for provisioning, please see the [Red Hat Satellite Provisioning Guide](https://access.redhat.com/documentation/en-us/red_hat_satellite/6.10/html/provisioning_guide/index)
