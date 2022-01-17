@@ -11,6 +11,8 @@ The snap description will be used to tag the snapshot with the content view vers
 Secrets are stored in vault.yml
 Reference variables are stored in vmware.yml
 
+**Note:** After this step the workflow separates into 3 branches. Each branch has multiple steps. Each branch will create and test a different environment that uses the underlying content views as a base for their code. The branches will converge again at step 6. If all branches complete successfully, the workflow will continue. 
+
 
 
 
