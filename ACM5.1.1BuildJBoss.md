@@ -13,3 +13,12 @@ The workflow step uses the testcontent/jboss-standalone/main.yml playbook. The i
 
 For our example, we are overriding the values for sample_app_root, sample_app_dir, etc. to deploy the kitchensink sample application. 
 
+```
+---
+http_port: 8080
+https_port: 8443
+sample_app_git_repo: "https://github.com/parmstro/jboss-eap-quickstarts.git"
+sample_app_root: "/samples/jboss"
+sample_app_dir: "kitchensink/"
+app_fingerprint: "{{ sample_app_root }}/c0df90d8-5173-4e65-bc82-88b6033fc6a0"
+```
