@@ -22,3 +22,27 @@ sample_app_root: "/samples/jboss"
 sample_app_dir: "kitchensink/"
 app_fingerprint: "{{ sample_app_root }}/c0df90d8-5173-4e65-bc82-88b6033fc6a0"
 ```
+
+### Ansible Job Template Configuration Values
+
+Name: ACM5.1.1BuildJBoss  
+Description: Step 5 Path 1 Substep 1 - build JBoss Standalone test host   
+Job Type: Run  
+Inventory: ACMTestContent  
+Project: AutomatingContentManagement  
+Execution Environment: default  
+Limit: JBoss  
+Playbook: testcontent/jboss-standalone/main.yml  
+Enabled Options: Privilege Escalation  
+Credentials:   
+SSH:default   
+Variables:  
+```
+---
+http_port: 8080
+https_port: 8443
+sample_app_git_repo: "https://github.com/parmstro/jboss-eap-quickstarts.git"
+sample_app_root: "/samples/jboss"
+sample_app_dir: "kitchensink/"
+app_fingerprint: "{{ sample_app_root }}/c0df90d8-5173-4e65-bc82-88b6033fc6a0"
+```
