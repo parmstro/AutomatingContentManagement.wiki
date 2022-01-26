@@ -13,3 +13,24 @@ The wordpress-nginx_rhel7 project deploys wordpress on RHEL8 with Extra Packages
 There variables available are defined in the testcontent/wordpress-nginx_rhel7/group_vars/wordpress-server directory. Database credentials for variables are vaulted.
 
 The main.yml play creates a wordpress server ready for configuration. 
+
+### Ansible Job Template Configuration Values
+
+Name: ACM5.3.1BuildWordPress   
+Description: Step 5 Path 3 Substep 1 - build the WordPress test host  
+Job Type: Run  
+Inventory: ACMTestContent  
+Project: AutomatingContentManagement   
+Execution Environment: default  
+Limit: WordPress  
+Playbook: testcontent/wordpress-nginx_rhel7/main.yml  
+Enabled Options: Privilege Escalation  
+Credentials:   
+SSH:default   
+Vault:ACM_vault  
+Variables:  
+```
+---
+# none
+```
+
