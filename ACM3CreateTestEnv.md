@@ -34,6 +34,23 @@ hostlist:
     dhostname: ""
 ```
 
+### Ansible Job Template Configuration Values   
+
+Name: ACM3CreateTestEnv  
+Description: Step 3 - Create the test systems using Satellite provisioning  
+Job Type: Run  
+Inventory: ACMTestContent  
+Project: AutomatingContentManagement  
+Execution Environment: default  
+Limit: JBoss:LAMP:WordPress  
+Playbook: CreateHostFromHostGroup.yml  
+Enabled Options: Privilege Escalation  
+Credentials:   
+SSH:default   
+Vault:ACM_vault  
+Variables:  
+- none
+
 ### More on Provisioning with Satellite
 
 The code in this repo assumes that you have configured system provisioning in Satellite. Provisioning setup for Satellite is beyond the scope of this discussion. At minimum you will need to have configured:
