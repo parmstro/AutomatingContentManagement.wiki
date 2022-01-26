@@ -12,3 +12,25 @@ For our test we check on the deployment of our sample database and some web page
 If these basic functionality tests succeed, we can assume at this level the content view is sound.
 
 We could perform a more tasks along this path, including page publishing, reboots, restarts, etc.. The extension of the tests is left as an exercise for the user.
+
+### Ansible Job Template Configuration Values
+
+Name: ACM5.3.2TestWordPress  
+Description: Step 5 Path 3 Substep 2 - test the deployment of the WordPress test host  
+Job Type: Run  
+Inventory: ACMTestContent  
+Project: AutomatingContentManagement  
+Execution Environment: default  
+Limit: WordPress  
+Playbook: testcontent/wordpress-nginx_rhel7/deploymenttest.yml  
+Enabled Options: Privilege Escalation  
+Credentials:   
+SSH:default   
+Vault:ACM_vault  
+Variables:  
+```
+---
+# none
+```
+
+
