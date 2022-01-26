@@ -14,3 +14,24 @@ For our test we check on the deployment of our sample database and some web page
 If these basic functionality tests succeed, we can assume at this level the content view is sound.
 
 We could perform a more tasks along this path, including data persistence, reboots, restarts, etc.. The extension of the tests is left as an exercise for the user.
+
+### Ansible Job Template Configuration Values
+
+Name: ACM5.2.2TestLAMP  
+Description: Step 5 Path 2 Substep 2 - test the deployment of the LAMP stack test host  
+Job Type: Run  
+Inventory: ACMTestContent  
+Project: AutomatingContentManagement  
+Execution Environment: default  
+Limit: LAMP  
+Playbook: testcontent/lamp_simple_rhel7/deploymenttest.yml  
+Enabled Options: Privilege Escalation  
+Credentials:   
+SSH:default   
+Vault:ACM_vault  
+Variables:  
+```
+---
+# none
+```
+
