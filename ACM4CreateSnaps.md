@@ -32,6 +32,36 @@ host_list:
   quiesce: true
 ```
 
+### Ansible Job Template Configuration Values
+
+Name: ACM4CreateSnaps  
+Description: Step 4 - Create the test system snapshots using virtualization platform  
+Job Type: Run  
+Inventory: TheAutomationController  
+Project: AutomatingContentManagement  
+Execution Environment: default  
+Playbook: vmware/vmw_create_snapshot.yml  
+Enabled Options: Privilege Escalation  
+Credentials:  
+SSH:default  
+Vault:ACM_vault  
+Variables:  
+```
+---
+host_list:
+- name: testjboss.parmstrong.ca
+  snap_name: testjboss.original
+  snap_description: "test base jboss build - delete me"
+  quiesce: true
+- name: testlamp.parmstrong.ca
+  snap_name: testlamp.original
+  snap_description: "test base LAMP build - delete me"
+  quiesce: true
+- name: testwordpress.parmstrong.ca
+  snap_name: testwordpress.original
+  snap_description: "test base WordPress build - delete me"
+  quiesce: true
+```
 
 ## Workflow Branch
 **After this step the workflow separates into 3 branches.** Each branch has multiple steps. Each branch will create and test a different environment that uses the underlying content views as a base for their code. The branches will converge again at step 6. If all branches complete successfully, the workflow will continue. 
