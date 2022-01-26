@@ -36,3 +36,35 @@ composite_content_views:
 - name: "JBoss_SOE"
 - name: "RHEL8wEPEL"
 ```
+
+### Ansible Job Template Configuration Values
+Name: ACM2PromoteToDev  
+Description: Step 2 - Promote the configured content views and composite content views to Dev  
+Job Type: Run  
+Inventory: TheAutomationController  
+Project: AutomatingContentManagement  
+Execution Environment: default  
+Playbook: PromoteOnly.yml  
+Enabled Options: Privilege Escalation  
+Credentials:  
+SSH:default  
+Vault:ACM_vault  
+Variables:  
+```
+---
+sat_validate_certs: false
+# To control the promotion, override your current life cycle environment 
+# and target life cycle environment here. Remember - target_lce can be a list!
+current_lce: "Library"
+target_lce: "SOE_Development"
+# To limit the content views and composite content views, override them here
+# e.g. 
+content_views:
+- name: "RHEL7_SOE"
+- name: "RHEL8_SOE"
+
+composite_content_views:
+- name: "JBoss_SOE"
+- name: "RHEL8wEPEL"
+```
+NOTE: You will be responsible for your target satellite to have appropriate content views and filters. Edit the variables to suit your needs.
