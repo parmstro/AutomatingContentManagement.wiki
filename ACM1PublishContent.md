@@ -154,3 +154,44 @@ composite_content_views:
     - "SOE_Production"
     - "App_Development"
 ```
+
+NOTE: If you have custom certificates for your satellite or want to enable validate_certs, you will need to create a custom container for your execution environment that includes the public certificate for the satellite server. Check out the Ansible Automation Platform documentation for steps to create execution environment containers. 
+### Ansible Job Template Configuration Values
+
+Name: ACM1PublishContent  
+Description: Step 1 - Publish configured content views and composite content views to Library  
+Job Type: Run  
+Inventory: TheAutomationController  
+Project: AutomatingContentManagement  
+Execution Environment: default 
+Playbook: PublishOnly.yml  
+Enabled Options: Privilege Escalation  
+Credentials:   
+   SSH:default   
+   Vault:ACM_vault  
+Variables:  
+```
+---
+#To limit content to a previous date, override filter_enddate here
+#e.g. 
+#filter_enddate: "2021-10-01"
+#To limit content views and composite content views, override the values here
+#e.g. 
+content_views:
+- name: "RHEL7_SOE"
+  date_filter_name: "ErrataByDate"
+- name: "RHEL8_SOE"
+  date_filter_name: "ErrataByDate"
+- name: "JBossEAP73"
+  date_filter_name: "ErrataByDate"
+- name: "EPEL8"
+  date_filter_name: "ErrataByDate"
+
+composite_content_views:
+- name: "JBoss_SOE"
+- name: "RHEL8wEPEL"
+```
+
+NOTE: You will be responsible for your target satellite to have appropriate content views and filters. Edit the variables to suit your needs.
+
+NOTE: If you see ACM_vault listed in the credentials section, make sure you are checking the vault files in the project and variables named vault_XXX are defined.
