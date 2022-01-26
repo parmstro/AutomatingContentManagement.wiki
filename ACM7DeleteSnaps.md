@@ -23,7 +23,7 @@ host_list:
   quiesce: true
 ```
 
-With this step our workflow is complete. 
+This is the final step in our workflow. A workflow type template is created and edited using the Workflow Visualizer in the Ansible Automation Controller web UI to bring together all of the job templates in the proper order.
 
 ### Ansible Job Template Configuration Values
 
