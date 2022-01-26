@@ -37,6 +37,9 @@ composite_content_views:
 - name: "RHEL8wEPEL"
 ```
 
+NOTE: If you have custom certificates for your satellite or want to enable validate_certs, you will need to create a custom container for your execution environment that includes the public certificate for the satellite server. Check out the Ansible Automation Platform documentation for steps to create execution environment containers.
+
+
 ### Ansible Job Template Configuration Values
 Name: ACM2PromoteToDev  
 Description: Step 2 - Promote the configured content views and composite content views to Dev  
